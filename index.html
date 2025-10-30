@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Neura - A domain-specific programming language for AI, neural networks, and machine learning">
+    <meta name="keywords" content="machine learning, AI, neural networks, programming language, deep learning">
+    <title>Neura - ML Programming Language</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;900&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="container">
+            <div class="nav-brand">
+                <span class="logo">Neura</span>
+            </div>
+            <ul class="nav-menu" id="navMenu">
+                <li><a href="#features">Features</a></li>
+                <li><a href="#examples">Examples</a></li>
+                <li><a href="#roadmap">Roadmap</a></li>
+                <li><a href="#contact">Contact</a></li>
+                <li><a href="https://github.com/Neuralang/neuralang" target="_blank" class="btn-nav">GitHub</a></li>
+            </ul>
+            <div class="hamburger" id="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-background"></div>
+        <div class="container">
+            <div class="hero-content">
+                <h1 class="hero-title">
+                    <span class="gradient-text">Neura</span>
+                </h1>
+                <p class="hero-subtitle">A domain-specific programming language for AI, neural networks, and machine learning</p>
+                <p class="hero-description">Combining Python's simplicity with C++'s performance for ML workflows</p>
+                <div class="hero-buttons">
+                    <a href="https://github.com/Neuralang/neuralang" class="btn btn-primary" target="_blank">Get Started</a>
+                    <a href="#features" class="btn btn-secondary">Learn More</a>
+                </div>
+                <div class="hero-stats">
+                    <div class="stat">
+                        <div class="stat-icon">⚡</div>
+                        <div class="stat-text">High Performance</div>
+                    </div>
+                    <div class="stat">
+                        <div class="stat-icon">🐍</div>
+                        <div class="stat-text">Python-Like Syntax</div>
+                    </div>
+                    <div class="stat">
+                        <div class="stat-icon">🚀</div>
+                        <div class="stat-text">GPU Accelerated</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="scroll-indicator">
+            <div class="mouse"></div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section id="features" class="features">
+        <div class="container">
+            <h2 class="section-title">Why Choose Neura?</h2>
+            <p class="section-subtitle">Built from the ground up for neural networks and deep learning</p>
+            
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">🎯</div>
+                    <h3>ML-First Design</h3>
+                    <p>Native support for tensor operations, automatic differentiation, and ML workflows with minimal boilerplate</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">⚡</div>
+                    <h3>High Performance</h3>
+                    <p>Compiled to optimized machine code with native GPU support via CUDA and OpenCL</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🐍</div>
+                    <h3>Familiar Syntax</h3>
+                    <p>Python-inspired, declarative syntax for rapid prototyping and easy learning curve</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🔧</div>
+                    <h3>Deep Control</h3>
+                    <p>Fine-grained control over memory management, hardware utilization, and optimizations</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🔗</div>
+                    <h3>Seamless Interop</h3>
+                    <p>Native integration with Python, PyTorch, TensorFlow, and existing ML ecosystems</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🛠️</div>
+                    <h3>Great DX</h3>
+                    <p>First-class tooling with REPL, gradient inspection, visualization, and debugging</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Code Examples Section -->
+    <section id="examples" class="examples">
+        <div class="container">
+            <h2 class="section-title">See It In Action</h2>
+            <p class="section-subtitle">Clean, expressive syntax for powerful ML operations</p>
+            
+            <div class="examples-tabs">
+                <button class="tab-button active" data-tab="tensors">Tensors</button>
+                <button class="tab-button" data-tab="models">Models</button>
+                <button class="tab-button" data-tab="training">Training</button>
+            </div>
+
+            <div class="examples-content">
+                <div class="example-tab active" id="tensors">
+                    <h3>Native Tensor Operations</h3>
+                    <pre><code>tensor[float32, (64, 784)] inputs
+tensor[float32, (784, 10)] weights
+tensor[float32, (64, 10)] output = inputs @ weights  # Shape-checked at compile time</code></pre>
+                </div>
+                <div class="example-tab" id="models">
+                    <h3>Declarative Model Definitions</h3>
+                    <pre><code>model Transformer:
+  layers:
+    MultiHeadAttention(heads=8)  # Context-aware defaults
+    FeedForward(units=2048, activation=gelu)
+    LayerNorm
+  stack: 6</code></pre>
+                </div>
+                <div class="example-tab" id="training">
+                    <h3>Elegant Training Configuration</h3>
+                    <pre><code>train model:
+  data: data_pipeline
+  optimizer: AdamW(learning_rate=0.0001)
+  loss: CrossEntropy
+  epochs: 50
+  distribute: [gpu(0), gpu(1)]
+  checkpoint: "model-v{epoch}.ckpt"
+  inspect: gradients(layer=2)</code></pre>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Comparison Section -->
+    <section class="comparison">
+        <div class="container">
+            <h2 class="section-title">Built for ML Excellence</h2>
+            <div class="comparison-table">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Feature</th>
+                            <th>Python/PyTorch</th>
+                            <th>Julia</th>
+                            <th>C++</th>
+                            <th class="highlight">Neura</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>ML-Specific Syntax</td>
+                            <td>❌</td>
+                            <td>⚠️</td>
+                            <td>❌</td>
+                            <td class="highlight">✅</td>
+                        </tr>
+                        <tr>
+                            <td>Compile-Time Shape Checking</td>
+                            <td>❌</td>
+                            <td>⚠️</td>
+                            <td>❌</td>
+                            <td class="highlight">✅</td>
+                        </tr>
+                        <tr>
+                            <td>Native GPU Support</td>
+                            <td>⚠️</td>
+                            <td>⚠️</td>
+                            <td>✅</td>
+                            <td class="highlight">✅</td>
+                        </tr>
+                        <tr>
+                            <td>Declarative Models</td>
+                            <td>⚠️</td>
+                            <td>❌</td>
+                            <td>❌</td>
+                            <td class="highlight">✅</td>
+                        </tr>
+                        <tr>
+                            <td>Python Interop</td>
+                            <td>✅</td>
+                            <td>⚠️</td>
+                            <td>❌</td>
+                            <td class="highlight">✅</td>
+                        </tr>
+                        <tr>
+                            <td>Zero-Cost Abstractions</td>
+                            <td>❌</td>
+                            <td>⚠️</td>
+                            <td>✅</td>
+                            <td class="highlight">✅</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </section>
+
+    <!-- Roadmap Section -->
+    <section id="roadmap" class="roadmap">
+        <div class="container">
+            <h2 class="section-title">Development Roadmap</h2>
+            <p class="section-subtitle">Our journey to revolutionize ML development</p>
+            
+            <div class="roadmap-timeline">
+                <div class="roadmap-item completed">
+                    <div class="roadmap-marker"></div>
+                    <div class="roadmap-content">
+                        <h3>Phase 1: Core Language</h3>
+                        <p class="roadmap-date">Months 1-2</p>
+                        <ul>
+                            <li>✅ Project setup and infrastructure</li>
+                            <li>🔄 Parser and AST implementation</li>
+                            <li>🔄 Type system with tensor support</li>
+                            <li>🔄 Basic compiler infrastructure with LLVM</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="roadmap-item">
+                    <div class="roadmap-marker"></div>
+                    <div class="roadmap-content">
+                        <h3>Phase 2: Runtime & ML Primitives</h3>
+                        <p class="roadmap-date">Months 2-4</p>
+                        <ul>
+                            <li>⏳ Tensor runtime with automatic differentiation</li>
+                            <li>⏳ CUDA code generation for GPU support</li>
+                            <li>⏳ Neural network primitives</li>
+                            <li>⏳ Data pipeline implementation</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="roadmap-item">
+                    <div class="roadmap-marker"></div>
+                    <div class="roadmap-content">
+                        <h3>Phase 3: Developer Tools</h3>
+                        <p class="roadmap-date">Months 4-5</p>
+                        <ul>
+                            <li>⏳ REPL environment</li>
+                            <li>⏳ Python interoperability</li>
+                            <li>⏳ Visualization and gradient inspection</li>
+                            <li>⏳ Comprehensive test suite</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="roadmap-item">
+                    <div class="roadmap-marker"></div>
+                    <div class="roadmap-content">
+                        <h3>Phase 4: Polish & Release</h3>
+                        <p class="roadmap-date">Months 5-6</p>
+                        <ul>
+                            <li>⏳ Documentation and examples</li>
+                            <li>⏳ Performance optimizations</li>
+                            <li>⏳ Community feedback integration</li>
+                            <li>⏳ MVP public release</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="contact">
+        <div class="container">
+            <h2 class="section-title">Get In Touch</h2>
+            <p class="section-subtitle">Questions, feedback, or want to contribute?</p>
+            
+            <div class="contact-content">
+                <div class="contact-card">
+                    <div class="contact-icon">💬</div>
+                    <h3>Join the Community</h3>
+                    <p>Connect with other Neura developers and contributors</p>
+                    <a href="https://github.com/Neuralang/neuralang/discussions" class="btn btn-outline" target="_blank">GitHub Discussions</a>
+                </div>
+                <div class="contact-card">
+                    <div class="contact-icon">🐛</div>
+                    <h3>Report Issues</h3>
+                    <p>Found a bug or have a feature request?</p>
+                    <a href="https://github.com/Neuralang/neuralang/issues" class="btn btn-outline" target="_blank">Open an Issue</a>
+                </div>
+                <div class="contact-card">
+                    <div class="contact-icon">📧</div>
+                    <h3>Email Us</h3>
+                    <p>For general inquiries and partnerships</p>
+                    <div class="email-list" id="emailList">
+                        <!-- Emails will be added here -->
+                        <p class="placeholder-text">Contact emails coming soon</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>Neura</h3>
+                    <p>Built with ❤️ for the ML community</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Resources</h4>
+                    <ul>
+                        <li><a href="https://github.com/Neuralang/neuralang" target="_blank">GitHub</a></li>
+                        <li><a href="https://github.com/Neuralang/neuralang#-documentation" target="_blank">Documentation</a></li>
+                        <li><a href="https://github.com/Neuralang/neuralang/tree/main/examples" target="_blank">Examples</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Community</h4>
+                    <ul>
+                        <li><a href="https://github.com/Neuralang/neuralang/discussions" target="_blank">Discussions</a></li>
+                        <li><a href="https://github.com/Neuralang/neuralang/issues" target="_blank">Issues</a></li>
+                        <li><a href="https://github.com/Neuralang/neuralang/blob/main/CONTRIBUTING.md" target="_blank">Contributing</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Legal</h4>
+                    <ul>
+                        <li><a href="https://github.com/Neuralang/neuralang/blob/main/LICENSE" target="_blank">License (Apache 2.0)</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 Neura Programming Language. Licensed under Apache 2.0.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
+
